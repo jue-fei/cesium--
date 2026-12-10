@@ -236,7 +236,9 @@ def build_scenario(cfg: dict) -> dict:
         },
         "levelsMeta": cfg.get("levelsMeta", []),
         "levelSegs": {int(k): list(v) for k, v in cfg.get("levelSegs", {}).items()},
-        "levelDepthM": cfg.get("levelDepthM", [0]),
+        # levelDepthM 语义=各分层中段标高（mine 系 z，埋深=940-标高）；
+        # simulator 仅用于层间竖向落差，渲染 z 以 segmentGeo 真实折线为准
+        "levelDepthM": [float(v) for v in (cfg.get("levelDepthM") or [0])],
         "initialBlocks": cfg.get("initialBlocks", []),
         "muckPoints": cfg.get("muckPoints", []),
         "gradePct": cfg.get("gradePct", {}),

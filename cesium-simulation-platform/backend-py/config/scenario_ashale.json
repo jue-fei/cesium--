@@ -25,9 +25,9 @@
    "b": "N1",
    "lengthM": 180,
    "clearWidthM": 4.8,
-   "clearHeightM": 4.0,
-   "maxGradePct": 8.0,
-   "minTurnRadiusM": 30.0,
+   "clearHeightM": 4,
+   "maxGradePct": 8,
+   "minTurnRadiusM": 30,
    "smokeBad": false,
    "rockburstTend": 0.15,
    "type": "主运输巷",
@@ -66,9 +66,9 @@
    "b": "N2",
    "lengthM": 150,
    "clearWidthM": 4.8,
-   "clearHeightM": 4.0,
-   "maxGradePct": 9.0,
-   "minTurnRadiusM": 26.0,
+   "clearHeightM": 4,
+   "maxGradePct": 9,
+   "minTurnRadiusM": 26,
    "smokeBad": false,
    "rockburstTend": 0.2,
    "type": "主运输巷",
@@ -97,9 +97,9 @@
    "b": "N3",
    "lengthM": 160,
    "clearWidthM": 4.8,
-   "clearHeightM": 4.0,
-   "maxGradePct": 10.0,
-   "minTurnRadiusM": 24.0,
+   "clearHeightM": 4,
+   "maxGradePct": 10,
+   "minTurnRadiusM": 24,
    "smokeBad": false,
    "rockburstTend": 0.25,
    "type": "主运输巷",
@@ -120,7 +120,7 @@
      0.39
     ]
    ],
-   "level3": -33.0
+   "level3": -33
   },
   {
    "id": "SEG-04",
@@ -128,9 +128,9 @@
    "b": "N5",
    "lengthM": 140,
    "clearWidthM": 4.8,
-   "clearHeightM": 4.0,
-   "maxGradePct": 9.0,
-   "minTurnRadiusM": 25.0,
+   "clearHeightM": 4,
+   "maxGradePct": 9,
+   "minTurnRadiusM": 25,
    "smokeBad": false,
    "rockburstTend": 0.22,
    "type": "主运输巷",
@@ -148,7 +148,7 @@
     [
      -696.3,
      3176.63,
-     -0.0
+     0
     ],
     [
      -761.53,
@@ -170,8 +170,8 @@
    "lengthM": 200,
    "clearWidthM": 4.4,
    "clearHeightM": 3.8,
-   "maxGradePct": 12.0,
-   "minTurnRadiusM": 16.0,
+   "maxGradePct": 12,
+   "minTurnRadiusM": 16,
    "smokeBad": false,
    "rockburstTend": 0.3,
    "type": "中段斜坡道",
@@ -256,8 +256,8 @@
    "lengthM": 120,
    "clearWidthM": 4.4,
    "clearHeightM": 3.8,
-   "maxGradePct": 11.0,
-   "minTurnRadiusM": 15.0,
+   "maxGradePct": 11,
+   "minTurnRadiusM": 15,
    "smokeBad": false,
    "rockburstTend": 0.28,
    "type": "中段斜坡道",
@@ -300,7 +300,7 @@
     [
      -696.3,
      3176.63,
-     -0.0
+     0
     ],
     [
      -723.09,
@@ -325,7 +325,7 @@
     [
      -696.3,
      3176.63,
-     -0.0
+     0
     ],
     [
      -761.53,
@@ -347,8 +347,8 @@
    "lengthM": 150,
    "clearWidthM": 4.4,
    "clearHeightM": 3.8,
-   "maxGradePct": 12.0,
-   "minTurnRadiusM": 15.0,
+   "maxGradePct": 12,
+   "minTurnRadiusM": 15,
    "smokeBad": false,
    "rockburstTend": 0.32,
    "type": "中段斜坡道",
@@ -406,7 +406,7 @@
     [
      -696.3,
      3176.63,
-     -0.0
+     0
     ],
     [
      -723.09,
@@ -431,7 +431,7 @@
     [
      -696.3,
      3176.63,
-     -0.0
+     0
     ],
     [
      -761.53,
@@ -450,7 +450,7 @@
     ],
     [
      -676.88,
-     3200.0,
+     3200,
      -0.06
     ],
     [
@@ -485,7 +485,7 @@
     ],
     [
      -676.88,
-     3200.0,
+     3200,
      -0.06
     ],
     [
@@ -531,7 +531,7 @@
     [
      -715.6,
      3227.02,
-     0.0
+     0
     ],
     [
      -732.38,
@@ -568,8 +568,8 @@
    "lengthM": 90,
    "clearWidthM": 4.2,
    "clearHeightM": 3.6,
-   "maxGradePct": 20.0,
-   "minTurnRadiusM": 9.0,
+   "maxGradePct": 20,
+   "minTurnRadiusM": 9,
    "smokeBad": true,
    "rockburstTend": 0.45,
    "type": "采场出矿道",
@@ -642,7 +642,7 @@
     [
      -696.3,
      3176.63,
-     -0.0
+     0
     ],
     [
      -723.09,
@@ -660,7 +660,7 @@
      -0.06
     ]
    ],
-   "level3": -35.0
+   "level3": -35
   },
   {
    "id": "SEG-09",
@@ -669,8 +669,8 @@
    "lengthM": 85,
    "clearWidthM": 4.2,
    "clearHeightM": 3.6,
-   "maxGradePct": 13.0,
-   "minTurnRadiusM": 8.0,
+   "maxGradePct": 13,
+   "minTurnRadiusM": 8,
    "smokeBad": false,
    "rockburstTend": 0.4,
    "type": "采场出矿道",
@@ -687,7 +687,7 @@
     ],
     [
      -676.88,
-     3200.0,
+     3200,
      -0.06
     ],
     [
@@ -722,7 +722,7 @@
     ],
     [
      -676.88,
-     3200.0,
+     3200,
      -0.06
     ],
     [
@@ -768,7 +768,7 @@
     [
      -715.6,
      3227.02,
-     0.0
+     0
     ],
     [
      -732.38,
@@ -814,7 +814,7 @@
     [
      -701.67,
      3263.06,
-     0.0
+     0
     ],
     [
      -699.35,
@@ -841,8 +841,8 @@
    "lengthM": 70,
    "clearWidthM": 4.2,
    "clearHeightM": 3.6,
-   "maxGradePct": 20.0,
-   "minTurnRadiusM": 9.0,
+   "maxGradePct": 20,
+   "minTurnRadiusM": 9,
    "smokeBad": true,
    "rockburstTend": 0.48,
    "type": "采场出矿道",
@@ -894,7 +894,7 @@
     ],
     [
      -733.37,
-     3254.0,
+     3254,
      -0.68
     ],
     [
@@ -909,7 +909,7 @@
     ],
     [
      -733.37,
-     3254.0,
+     3254,
      -0.68
     ],
     [
@@ -925,10 +925,10 @@
    "a": "N3",
    "b": "N6",
    "lengthM": 110,
-   "clearWidthM": 4.0,
+   "clearWidthM": 4,
    "clearHeightM": 3.4,
-   "maxGradePct": 14.0,
-   "minTurnRadiusM": 7.0,
+   "maxGradePct": 14,
+   "minTurnRadiusM": 7,
    "smokeBad": true,
    "rockburstTend": 0.78,
    "type": "高应力修复段",
@@ -986,7 +986,7 @@
     [
      -696.3,
      3176.63,
-     -0.0
+     0
     ],
     [
      -723.09,
@@ -1011,7 +1011,7 @@
     [
      -696.3,
      3176.63,
-     -0.0
+     0
     ],
     [
      -761.53,
@@ -1030,7 +1030,7 @@
     ],
     [
      -676.88,
-     3200.0,
+     3200,
      -0.06
     ],
     [
@@ -1065,7 +1065,7 @@
     ],
     [
      -676.88,
-     3200.0,
+     3200,
      -0.06
     ],
     [
@@ -1104,7 +1104,7 @@
      0.41
     ]
    ],
-   "level3": -41.0
+   "level3": -41
   },
   {
    "id": "SEG-13",
@@ -1157,7 +1157,7 @@
     [
      -701.67,
      3263.06,
-     0.0
+     0
     ]
    ],
    "level3": -37.4
@@ -1169,7 +1169,7 @@
    "lengthM": 130,
    "clearWidthM": 4.2,
    "clearHeightM": 3.6,
-   "maxGradePct": 12.0,
+   "maxGradePct": 12,
    "minTurnRadiusM": 9.5,
    "smokeBad": false,
    "rockburstTend": 0.35,
@@ -1202,7 +1202,7 @@
     ],
     [
      -676.88,
-     3200.0,
+     3200,
      -0.06
     ],
     [
@@ -1231,7 +1231,7 @@
    "clearWidthM": 4.2,
    "clearHeightM": 3.6,
    "maxGradePct": 12.5,
-   "minTurnRadiusM": 8.0,
+   "minTurnRadiusM": 8,
    "smokeBad": true,
    "rockburstTend": 0.55,
    "type": "联络通道",
@@ -1243,7 +1243,7 @@
     ],
     [
      -733.37,
-     3254.0,
+     3254,
      -0.68
     ],
     [
@@ -1263,7 +1263,7 @@
     ],
     [
      -733.37,
-     3254.0,
+     3254,
      -0.68
     ],
     [
@@ -1303,7 +1303,7 @@
     ],
     [
      -676.88,
-     3200.0,
+     3200,
      -0.06
     ],
     [
@@ -1393,10 +1393,10 @@
  },
  "levelDepthM": [
   0,
-  22,
-  44,
-  62,
-  80
+  -80,
+  -120,
+  -200,
+  -240
  ],
  "initialBlocks": [
   {
@@ -1415,7 +1415,7 @@
    "gantry": "3#装矿横巷",
    "blastCycle": "本轮爆破3h",
    "muckShape": "半锥体散堆",
-   "spreadR_m": 9.0,
+   "spreadR_m": 9,
    "heightM_m": 2.2,
    "initialStockT": 420
   },
@@ -1425,7 +1425,7 @@
    "gantry": "5#装矿横巷",
    "blastCycle": "本轮爆破5h",
    "muckShape": "楔形偏堆",
-   "spreadR_m": 11.0,
+   "spreadR_m": 11,
    "heightM_m": 2.6,
    "initialStockT": 480
   },
@@ -1435,8 +1435,8 @@
    "gantry": "7#装矿横巷",
    "blastCycle": "上轮残堆",
    "muckShape": "宽缓扁堆",
-   "spreadR_m": 13.0,
-   "heightM_m": 2.0,
+   "spreadR_m": 13,
+   "heightM_m": 2,
    "initialStockT": 260
   },
   {
@@ -1445,7 +1445,7 @@
    "gantry": "9#装矿横巷",
    "blastCycle": "本轮爆破1h",
    "muckShape": "高陡爆堆",
-   "spreadR_m": 8.0,
+   "spreadR_m": 8,
    "heightM_m": 3.1,
    "initialStockT": 350
   }
@@ -1468,49 +1468,49 @@
    "model": "ST-14 井下铰接铲运机",
    "width_m": 3.1,
    "height_m": 3.1,
-   "capacity_t": 14.0,
+   "capacity_t": 14,
    "bucket_m3": 7.6,
    "turn_radius_m": 7.2,
-   "max_grade_empty_pct": 25.0,
-   "max_grade_loaded_pct": 15.0,
-   "rated_speed_empty": 9.0,
-   "rated_speed_loaded": 7.0,
-   "empty_energy": 6.0,
+   "max_grade_empty_pct": 25,
+   "max_grade_loaded_pct": 15,
+   "rated_speed_empty": 9,
+   "rated_speed_loaded": 7,
+   "empty_energy": 6,
    "loaded_energy_k": 0.34,
    "energy_type": "electric",
-   "diesel_l_per_km": 0.0,
+   "diesel_l_per_km": 0,
    "glb": "/3d/ashele/vehicles/lhd_lh410.glb"
   },
   "LHD-02": {
    "model": "ST-6 中型铰接铲运机",
    "width_m": 2.6,
    "height_m": 2.85,
-   "capacity_t": 6.0,
+   "capacity_t": 6,
    "bucket_m3": 3.2,
-   "turn_radius_m": 6.0,
-   "max_grade_empty_pct": 26.0,
-   "max_grade_loaded_pct": 16.0,
+   "turn_radius_m": 6,
+   "max_grade_empty_pct": 26,
+   "max_grade_loaded_pct": 16,
    "rated_speed_empty": 9.5,
    "rated_speed_loaded": 7.5,
    "empty_energy": 4.2,
    "loaded_energy_k": 0.3,
    "energy_type": "electric",
-   "diesel_l_per_km": 0.0,
+   "diesel_l_per_km": 0,
    "glb": "/3d/ashele/vehicles/lhd_lh514.glb"
   },
   "LHD-03": {
    "model": "Toro-007 柴油铰接铲运机",
    "width_m": 2.9,
    "height_m": 2.95,
-   "capacity_t": 7.0,
+   "capacity_t": 7,
    "bucket_m3": 3.8,
    "turn_radius_m": 6.6,
-   "max_grade_empty_pct": 24.0,
-   "max_grade_loaded_pct": 14.0,
+   "max_grade_empty_pct": 24,
+   "max_grade_loaded_pct": 14,
    "rated_speed_empty": 8.5,
    "rated_speed_loaded": 6.5,
-   "empty_energy": 0.0,
-   "loaded_energy_k": 0.0,
+   "empty_energy": 0,
+   "loaded_energy_k": 0,
    "energy_type": "diesel",
    "diesel_l_per_km": 2.6,
    "glb": "/3d/ashele/vehicles/lhd_lh410.glb"
@@ -1519,17 +1519,17 @@
    "model": "ST-8 重载铰接铲运机",
    "width_m": 3.2,
    "height_m": 3.2,
-   "capacity_t": 8.0,
+   "capacity_t": 8,
    "bucket_m3": 4.4,
    "turn_radius_m": 7.4,
-   "max_grade_empty_pct": 23.0,
+   "max_grade_empty_pct": 23,
    "max_grade_loaded_pct": 13.5,
    "rated_speed_empty": 8.2,
    "rated_speed_loaded": 6.2,
-   "empty_energy": 5.0,
+   "empty_energy": 5,
    "loaded_energy_k": 0.32,
    "energy_type": "electric",
-   "diesel_l_per_km": 0.0,
+   "diesel_l_per_km": 0,
    "glb": "/3d/ashele/vehicles/lhd_lh514.glb"
   }
  },
@@ -1538,8 +1538,8 @@
   "posErrorTravelM": 0.8,
   "blockRecognitionRatePct": 90,
   "blockThresholdCm": 10,
-  "hazardZoneBiasM": 5.0,
-  "opexReductionTargetPct": 10.0
+  "hazardZoneBiasM": 5,
+  "opexReductionTargetPct": 10
  },
  "layout": {
   "_说明": "前端可视化布局：viewBox 为 2D 画布坐标范围；nodes 为节点 2D 布局坐标（type: dump=卸载点 / muck=装载点 / node=交叉节点）；levels 为三维分层（y=深度、shift=平面错位、activity=活动度）；nodeElevation 为各节点三维高程（顶层用）",
@@ -1666,7 +1666,7 @@
     "pos3": [
      -701.67,
      3263.06,
-     0.0
+     0
     ],
     "anchor": "cc_008"
    },

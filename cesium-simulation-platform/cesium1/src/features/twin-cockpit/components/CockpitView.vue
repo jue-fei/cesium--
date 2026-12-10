@@ -18,12 +18,15 @@
             :key="proc.id"
             class="proc"
             :class="{ active: activeProc === proc.id }"
-            @click="activeProc = proc.id"
+            @click="onProcClick(proc.id)"
           >
             <span class="proc-dot"></span>
             {{ proc.label }}
           </button>
-          <div class="hint">情境切换（WP4）接入后，此处将驱动图层与相机</div>
+          <div class="hint">
+            力学环境数据源：实测反演（σ1 41.4–42.8 MPa，方位 243–251°，报告表
+            5-4/5-7）；程序化场为对照模式
+          </div>
 
           <div class="sec-title sec-gap">联动规则</div>
           <div v-for="rule in rules" :key="rule.id" class="rule">
@@ -82,11 +85,18 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import KpiCard from './KpiCard.vue'
 import TrendPanel from './TrendPanel.vue'
 import { useTwinKpi } from '../services/useTwinKpi.js'
+import { getViewerWhenReady, mineToCartesian } from '@/services/cesium/mineFrame.js'
+import { destroyDepthRuler, initDepthRuler, setDepthRulerVisible } from '../services/depthRuler.js'
+import {
+  destroyStressArrows,
+  initStressArrows,
+  setStressArrowsVisible
+} from '../services/stressArrowLayer.js'
 
 defineProps({
   visible: { type: Boolean, default: false }
@@ -113,6 +123,82 @@ const { latest, series, rules, events, loading, degraded, updatedAt, error, refr
   useTwinKpi({ intervalMs: 5000, minutes: RANGES[0].minutes, step: RANGES[0].step })
 
 const activeProc = ref('overview')
+
+// 情境动作（T4 最小版：相机预设 + 可控图层；图层集/规则子集/时间窗在 twin_scenario 表落地后接入）
+const SCENARIO_CAM = {
+  overview: { x: -880, y: 3000, z: 1500, pitch: -55, heading: 0 },
+  geology: { x: -880, y: 3140, z: -10, pitch: -40, heading: 0 },
+  blasting: { x: -800, y: 3180, z: -40, pitch: -30, heading: 30 },
+  haulage: { x: -858, y: 3160, z: 30, pitch: -25, heading: 20 },
+  safety: { x: -880, y: 3200, z: -60, pitch: -30, heading: 15 }
+}
+const procWatch = ref(null)
+let viewerReady = false
+
+function flyMine(viewer, cam) {
+  // mine 系坐标 → ECEF 相机飞行（pitch/heading 简化预设）
+  const target = mineToCartesian(cam.x, cam.y, cam.z)
+  viewer.camera.flyTo({
+    destination: target,
+    orientation: {
+      heading: (cam.heading * Math.PI) / 180,
+      pitch: (cam.pitch * Math.PI) / 180,
+      roll: 0
+    },
+    duration: 1.2
+  })
+}
+
+async function applyProc(proc) {
+  setDepthRulerVisible(proc === 'overview' || proc === 'geology' || proc === 'safety')
+  setStressArrowsVisible(proc === 'geology' || proc === 'blasting' || proc === 'safety')
+  const cam = SCENARIO_CAM[proc]
+  if (cam && viewerReady) {
+    const viewer = await getViewerWhenReady()
+    if (viewer && !viewer.isDestroyed?.()) flyMine(viewer, cam)
+  }
+}
+
+function onProcClick(id) {
+  activeProc.value = id
+  applyProc(id)
+}
+
+onMounted(async () => {
+  const viewer = await getViewerWhenReady()
+  if (!viewer || viewer.isDestroyed?.()) return
+  viewerReady = true
+  initDepthRuler(viewer)
+  initDepthRulerVisibility()
+  try {
+    const rows = await fetch('/api/geostress/measured')
+      .then(r => r.json())
+      .then(j => j?.data || [])
+    // 实测点 mine 系平面示意坐标（报告未提供平面坐标，沿矿体走向布设）
+    const xy = {
+      '-50': { x: -860, y: 3140 },
+      '-100': { x: -880, y: 3190 },
+      '-150': { x: -900, y: 3240 }
+    }
+    initStressArrows(
+      viewer,
+      rows.map(r => ({ ...r, x: xy[r.level_name]?.x ?? r.x, y: xy[r.level_name]?.y ?? r.y }))
+    )
+  } catch (e) {
+    console.warn('[cockpit] 地应力实测加载失败', e)
+  }
+  procWatch.value = () => applyProc(activeProc.value)
+})
+onBeforeUnmount(() => {
+  const viewer = window.__cesiumViewer
+  destroyDepthRuler(viewer)
+  destroyStressArrows(viewer)
+})
+
+function initDepthRulerVisibility() {
+  setDepthRulerVisible(activeProc.value === 'overview')
+}
+
 // 12 项 KPI 全量展示：无采样项保留占位（显示 —），不隐藏也不造数
 const cards = computed(() => latest.value.slice(0, 12))
 const updatedLabel = computed(() => {

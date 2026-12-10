@@ -83,7 +83,7 @@ const _r3 = v => Math.round(v * 1000) / 1000
 
 function deriveDeepSegments(cfg, nodePositions, levelSegs) {
   const segById = {}
-  for (const s of (cfg && Array.isArray(cfg.segments) ? cfg.segments : [])) segById[s.id] = s
+  for (const s of cfg && Array.isArray(cfg.segments) ? cfg.segments : []) segById[s.id] = s
   const out = []
   const keys = Object.keys(levelSegs || {})
     .map(Number)
@@ -173,7 +173,7 @@ export function buildLayout(cfg) {
   const schemaVersion = Number(cfg && cfg.schemaVersion) || 1
   const segPolylines = {}
   const segByPair = {}
-  for (const s of (cfg && Array.isArray(cfg.segments) ? cfg.segments : [])) {
+  for (const s of cfg && Array.isArray(cfg.segments) ? cfg.segments : []) {
     if (Array.isArray(s.polyline3) && s.polyline3.length >= 2) {
       segPolylines[s.id] = s.polyline3
       if (s.a && s.b) {
