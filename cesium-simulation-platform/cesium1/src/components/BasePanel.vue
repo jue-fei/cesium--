@@ -1,6 +1,6 @@
 <template>
   <div
-    class="fixed top-5 right-[70px] bottom-5 z-10 w-panel flex flex-col animate-[slideLeft_0.3s_cubic-bezier(0.4,0,0.2,1)]"
+    class="fixed top-5 right-[70px] bottom-5 z-10 w-panel flex flex-col animate-[slideLeft_0.3s_cubic-bezier(0.4,0,0.2,1)] panel-4d-offset"
   >
     <el-card
       class="flex-1 !bg-bg-primary !border-border-primary !rounded-lg shadow-tech-lg overflow-hidden flex flex-col"

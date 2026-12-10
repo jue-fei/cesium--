@@ -204,3 +204,9 @@ body {
   -moz-appearance: textfield;
   appearance: textfield;
 }
+
+
+/* ===== 4D 时间坞占位：避免右侧工具面板被底部时间条遮挡 ===== */
+html.eng4d-open .panel-4d-offset {
+  bottom: calc(var(--eng4d-dock-height, 92px) + 10px);
+}

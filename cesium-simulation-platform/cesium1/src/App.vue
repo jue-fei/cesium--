@@ -7,6 +7,9 @@
   <TwinStatusBar v-if="!cockpitVisible" @open-cockpit="cockpitVisible = true" />
   <CockpitView :visible="cockpitVisible" @close="cockpitVisible = false" />
 
+  <!-- 工程时序 4D：底部时间坞 + 三维生长动画 -->
+  <Eng4DDock />
+
   <!-- 浮动爆破播放器：独立于面板挂载，面板隐藏时依然保留，不随 activeTool 收起 -->
   <PlaybackFloatingPanel
     v-if="dataset"
@@ -130,6 +133,9 @@ const onSpeedChange = v => {
 }
 const { activeTool, closeTool } = useUI()
 const cockpitVisible = ref(false)
+const Eng4DDock = defineAsyncComponent(
+  () => import('@/features/engineering-4d/components/Eng4DDock.vue')
+)
 const CockpitView = defineAsyncComponent(
   () => import('@/features/twin-cockpit/components/CockpitView.vue')
 )

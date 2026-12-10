@@ -10,88 +10,11 @@
  * ENU 变换完全一致（锚点/经纬度/高度同源）。
  */
 import * as Cesium from 'cesium'
-import { useViewerStore } from '@/stores/viewerStore.js'
+import { getViewerWhenReady, mineToCartesian } from '@/services/cesium/mineFrame.js'
+
+export { getViewerWhenReady, mineToCartesian }
 
 const TUNNEL_TILESET_URL = '/3d/ashele/tunnel_solid/tileset.json'
-const MINE_ANCHOR = [-764.0270080566406, 1186.8692016601562, 899.3218994140625]
-const LON = 86.339444
-const LAT = 48.290278
-const HEIGHT = 1000.0
-
-let tunnelTileset = null
-let tunnelVisible = true
-const lhdEntities = new Map() // eqId → { entity, glbUrl }
-let mineMatrix = null
-
-/** mine→ECEF 4x4（Cesium Matrix4，列主序），与后端聚合 tileset 同一变换。 */
-function getMineMatrix() {
-  if (mineMatrix) return mineMatrix
-  const lon = Cesium.Math.toRadians(LON)
-  const lat = Cesium.Math.toRadians(LAT)
-  const a = 6378137.0
-  const e2 = 0.00669437999014
-  const N = a / Math.sqrt(1 - e2 * Math.sin(lat) ** 2)
-  const p = new Cesium.Cartesian3(
-    (N + HEIGHT) * Math.cos(lat) * Math.cos(lon),
-    (N + HEIGHT) * Math.cos(lat) * Math.sin(lon),
-    (N * (1 - e2) + HEIGHT) * Math.sin(lat)
-  )
-  const east = new Cesium.Cartesian3(-Math.sin(lon), Math.cos(lon), 0)
-  const north = new Cesium.Cartesian3(
-    -Math.sin(lat) * Math.cos(lon),
-    -Math.sin(lat) * Math.sin(lon),
-    Math.cos(lat)
-  )
-  const up = new Cesium.Cartesian3(
-    Math.cos(lat) * Math.cos(lon),
-    Math.cos(lat) * Math.sin(lon),
-    Math.sin(lat)
-  )
-  // t = p - R*ANCHOR
-  const t = new Cesium.Cartesian3(
-    p.x - (east.x * MINE_ANCHOR[0] + north.x * MINE_ANCHOR[1] + up.x * MINE_ANCHOR[2]),
-    p.y - (east.y * MINE_ANCHOR[0] + north.y * MINE_ANCHOR[1] + up.y * MINE_ANCHOR[2]),
-    p.z - (east.z * MINE_ANCHOR[0] + north.z * MINE_ANCHOR[1] + up.z * MINE_ANCHOR[2])
-  )
-  mineMatrix = new Cesium.Matrix4(
-    east.x, north.x, up.x, t.x,
-    east.y, north.y, up.y, t.y,
-    east.z, north.z, up.z, t.z,
-    0, 0, 0, 1
-  )
-  return mineMatrix
-}
-
-/** mine 系坐标 → ECEF Cartesian3。 */
-export function mineToCartesian(x, y, z) {
-  return Cesium.Matrix4.multiplyByPoint(
-    getMineMatrix(),
-    new Cesium.Cartesian3(x, y, z),
-    new Cesium.Cartesian3()
-  )
-}
-
-/** 主 viewer（可能尚未就绪，轮询至存在为止）。 */
-export function getViewerWhenReady(timeoutMs = 15000) {
-  return new Promise(resolve => {
-    const t0 = Date.now()
-    const tryGet = () => {
-      let v = null
-      try {
-        const store = useViewerStore()
-        const raw = store.viewer
-        v = raw && !raw.isDestroyed?.() ? raw : null
-      } catch (e) {
-        v = null
-      }
-      if (v) return resolve(v)
-      if (Date.now() - t0 > timeoutMs) return resolve(null)
-      setTimeout(tryGet, 500)
-    }
-    tryGet()
-  })
-}
-
 /** 确保巷道实体图层加载（幂等）。返回 tileset 或 null。 */
 export async function ensureTunnelLayer() {
   const viewer = await getViewerWhenReady()
@@ -228,12 +151,14 @@ export function bindLhdStream(getSnapshot, getSegPolylines, getEquipGlb) {
           distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0, 4000),
           disableDepthTestDistance: Number.POSITIVE_INFINITY
         },
-        model: glbUrl
-          ? { uri: glbUrl, minimumPixelSize: 0, scale: 1 }
-          : undefined,
+        model: glbUrl ? { uri: glbUrl, minimumPixelSize: 0, scale: 1 } : undefined,
         point: glbUrl
           ? undefined
-          : { pixelSize: 10, color: Cesium.Color.YELLOW, disableDepthTestDistance: Number.POSITIVE_INFINITY }
+          : {
+              pixelSize: 10,
+              color: Cesium.Color.YELLOW,
+              disableDepthTestDistance: Number.POSITIVE_INFINITY
+            }
       })
       rec = { entity, glbUrl }
       lhdEntities.set(eq.id, rec)
