@@ -63,6 +63,10 @@ export class FragmentRenderer {
           halfWidth: Number(bounds.halfWidth) || 0,
           wallHeight: Number(bounds.wallHeight) || 0,
           archRadius: Number(bounds.archRadius) || 0,
+          // 掌子面轴向位置 + 进尺深度：两者之和是新掌子面，越过的碎块位于
+          // 未爆破岩体内部（渲染上是"从模型背面卡出来"），必须剔除
+          faceOffset: Number(bounds.faceOffset) || 0,
+          faceDepth: Number(bounds.faceDepth) || 0,
           shape: bounds.shape || 'horseshoe'
         }
       : null
@@ -138,6 +142,40 @@ export class FragmentRenderer {
     // 3) 轴向飞出洞口：隧道壳尽头以外不再显示
     const s = dx * b.forwardX + dy * b.forwardY + dz * b.forwardZ
     if (Math.abs(s) > TUNNEL_HALF_LEN) return true
+    // 3.5) 越过新掌子面（faceOffset + 进尺）：碎块已进入未爆破岩体内部。
+    //      物理侧有封堵板 + 硬边界纠位，但薄板仍可能被高速块蹭过；这里兜底
+    //      剔除，避免岩体背面/内部出现"卡模"的碎石。
+    // 按**碎块自身包围球半径**判定（而不是仅中心）：中心贴在新掌子面附近、
+    // 半径却戳进岩体的块，网格仍会穿模露出半个，用户看到的就是"卡在模型背面"。
+    const faceEnd = (Number(b.faceOffset) || 0) + (Number(b.faceDepth) || 0)
+    if (faceEnd > 1e-3) {
+      const ext =
+        this._extentTable && spec && spec.variantIndex != null
+          ? this._extentTable[spec.variantIndex]
+          : null
+      const dispSize = spec ? Number(spec.dispSize) || 0.2 : 0.2
+      const rad = ext ? Math.max(ext[0], ext[1], ext[2]) * dispSize : dispSize
+      if (s + rad * 0.9 > faceEnd + 0.05) return true
+    }
+    // 3.6) 明显嵌墙：碎块包围球穿出侧墙/拱面/底板 > 0.4m 直接隐藏。
+    //      物理求解器允许 ~5cm 穿透，堆体挤压下个别块会嵌得更深（实测 3000 体
+    //      中约 0.5% 超过 0.5m），近景看就是"半颗碎石卡在岩壁里"。正常贴墙块
+    //      （球面 ≈ 墙面）不受影响，只隐藏真正穿模的那些。
+    if (spec && spec.variantIndex != null) {
+      const ext0 = this._extentTable ? this._extentTable[spec.variantIndex] : null
+      const dispSize0 = Number(spec.dispSize) || 0.2
+      const rad0 = ext0 ? Math.max(ext0[0], ext0[1], ext0[2]) * dispSize0 : dispSize0
+      if (Math.abs(t) + rad0 > halfW + 0.4) return true
+      if (u - rad0 < -0.4) return true
+      if (shape === 'circular') {
+        if (Math.hypot(t, u - R) + rad0 > R + 0.4) return true
+      } else if (shape === 'rectangular') {
+        if (u + rad0 > wallH + (R || 0) + 0.4) return true
+      } else if (u > wallH) {
+        if (Math.hypot(t, u - wallH) + rad0 > R + 0.4) return true
+      }
+    }
+
     // 4) 拱顶尖角探出：AABB 顶面超过净空 + 容差
     const e =
       this._extentTable && spec && spec.variantIndex != null
@@ -301,7 +339,10 @@ export class FragmentRenderer {
         const bodyIdx = group[localIdx].specIndex
         const spec = group[localIdx].spec
         const pos = bodyIdx < positions.length ? positions[bodyIdx] : null
-        if (pos && !this._isOutsideSection(pos, spec)) {
+        // positions 是 {x,y,z}（非 bodyStates 形状），先包一层 posX/posY/posZ，
+        // 否则断面裁剪读到 undefined → NaN → 判定恒为 false（旧版初始帧恒不裁剪）
+        const asBody = pos ? { posX: pos.x, posY: pos.y, posZ: pos.z, quatW: 1 } : null
+        if (pos && !this._isOutsideSection(asBody, spec)) {
           const dispSize = spec ? spec.dispSize : 0.2
           dummy.position.set(pos.x, pos.y, pos.z)
           dummy.quaternion.identity()

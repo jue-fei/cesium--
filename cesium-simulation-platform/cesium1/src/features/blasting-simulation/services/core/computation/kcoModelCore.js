@@ -147,6 +147,30 @@ export const SITE_PRESETS = {
     H: 5.0,
     xmax: 2.5,
     b: 2.2
+  },
+  // 阿舍勒铜矿三期（长沙矿山研究院，2021-10；表2-3/3-15/3-16）
+  // 仅提供岩性因子 RMD/RDI/HF，Q/B/S/H/d 仍需按现场爆破设计设置；
+  // A = 0.06×(RMD+RDI+HF)，为初值，最终用现场块度反标定。
+  'ashele-tuff': {
+    label: '阿舍勒·凝灰岩（仅岩性）',
+    note: '碎裂结构，RQD 33.4%；ρ=2.78 t/m³；UCS=54.27 MPa；HF≈11；A≈2.7',
+    RMD: 15,
+    RDI: 19,
+    HF: 11
+  },
+  'ashele-pyrite': {
+    label: '阿舍勒·黄铁矿（仅岩性）',
+    note: '镶嵌结构，RQD 55.7%；ρ=3.24 t/m³；UCS=51.41 MPa；HF≈10；A≈3.0',
+    RMD: 20,
+    RDI: 20,
+    HF: 10
+  },
+  'ashele-copper-sulfur': {
+    label: '阿舍勒·铜硫矿（仅岩性）',
+    note: '碎裂结构，RQD 43.6%；ρ=4.75 t/m³；UCS=178.44 MPa；HF=30（封顶）；A≈4.2',
+    RMD: 20,
+    RDI: 20,
+    HF: 30
   }
 }
 

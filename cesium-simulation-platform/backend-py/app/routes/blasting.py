@@ -165,6 +165,8 @@ ROCK_PARAMS_FIELDS = {
     "density": "density",
     "youngs_modulus": "youngsModulus",
     "compressive_strength": "compressiveStrength",
+    "poisson_ratio": "poissonRatio",
+    "tensile_strength": "tensileStrength",
     "p_wave_speed": "pWaveSpeed",
     "s_wave_speed": "sWaveSpeed",
 }
@@ -296,6 +298,9 @@ def _legacy_rock_params_to_camel(rock_payload: dict) -> dict:
         # 旧库以 GPa / MPa 存储，前端只消费数值，这里保持原始量级
         "youngsModulus": rock_payload.get("弹性模量_GPa"),
         "compressiveStrength": rock_payload.get("抗压强度_MPa"),
+        "poissonRatio": rock_payload.get("泊松比"),
+        "tensileStrength": rock_payload.get("抗拉强度_MPa"),
+        "frictionAngle": rock_payload.get("内摩擦角_度"),
         "pWaveSpeed": rock_payload.get("P波波速_ms"),
         "sWaveSpeed": rock_payload.get("S波波速_ms"),
     }

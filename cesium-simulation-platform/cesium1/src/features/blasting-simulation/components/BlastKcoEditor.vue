@@ -73,7 +73,7 @@
     </div>
 
     <div class="section">
-      <div class="section-title">场地预设</div>
+      <div class="section-title">场地 / 岩性预设</div>
       <div class="row">
         <select
           :value="selectedPresetKey"
@@ -81,14 +81,22 @@
           style="flex: 1; min-width: 140px"
           @change="onPresetKeyChange"
         >
-          <option value="">-- 选择场地预设 --</option>
-          <option v-for="(preset, key) in sitePresets" :key="key" :value="key">
+          <option value="">-- 选择场地或岩性预设 --</option>
+          <option
+            v-for="(preset, key) in sitePresets"
+            :key="key"
+            :value="key"
+            :title="preset.note || ''"
+          >
             {{ preset.label }}
           </option>
         </select>
         <button class="btn primary" :disabled="!selectedPresetKey" @click="$emit('apply-preset')">
           应用
         </button>
+      </div>
+      <div v-if="sitePresets[selectedPresetKey]?.note" class="hint mt-1">
+        {{ sitePresets[selectedPresetKey].note }}
       </div>
     </div>
 

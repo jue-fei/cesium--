@@ -218,7 +218,7 @@ function applyPreset() {
   const preset = SITE_PRESETS[selectedPresetKey.value]
   if (!preset) return
   for (const key of Object.keys(preset)) {
-    if (key === 'label') continue
+    if (key === 'label' || key === 'note') continue
     kcoParams.value[key] = preset[key]
   }
   const matchedType = Object.keys(EXPLOSIVE_TYPES).find(

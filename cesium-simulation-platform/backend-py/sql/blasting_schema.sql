@@ -239,6 +239,8 @@ CREATE TABLE `rock_params` (
   `density` DOUBLE NOT NULL COMMENT '密度(kg/m³)',
   `youngs_modulus` DOUBLE NOT NULL COMMENT '弹性模量(Pa)',
   `compressive_strength` DOUBLE NOT NULL COMMENT '抗压强度(Pa)',
+  `poisson_ratio` DOUBLE NOT NULL DEFAULT 0.25 COMMENT '泊松比',
+  `tensile_strength` DOUBLE NULL COMMENT '抗拉强度(Pa)',
   `p_wave_speed` DOUBLE NOT NULL COMMENT 'P波速度(m/s)',
   `s_wave_speed` DOUBLE NOT NULL COMMENT 'S波速度(m/s)',
   `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -254,3 +256,21 @@ INSERT INTO `rock_params` (`rock_type`, `density`, `youngs_modulus`, `compressiv
   ('schist',       2750, 35e9, 70e6,  3500, 2100),
   ('andesite',     2550, 45e9, 110e6, 4200, 2450),
   ('diorite',      2780, 52e9, 130e6, 4600, 2700);
+
+-- 阿舍勒铜矿三期（长沙矿山研究院，2021-10，表2-3/3-16）
+-- 注意：密度/E/UCS/抗拉为完整岩石试样值；Vp/Vs 按 E、ν、ρ 估算，非实测。
+-- KCO 岩性因子见前端 SITE_PRESETS（ashele-tuff / ashele-pyrite / ashele-copper-sulfur）。
+INSERT INTO `rock_params`
+  (`rock_type`, `density`, `youngs_modulus`, `compressive_strength`,
+   `poisson_ratio`, `tensile_strength`, `p_wave_speed`, `s_wave_speed`) VALUES
+  ('ashele_tuff',            2777, 47.51e9,  54.27e6, 0.27,  6.83e6, 4620, 2600),
+  ('ashele_pyrite',          3243, 33.54e9,  51.41e6, 0.31,  6.77e6, 3790, 1990),
+  ('ashele_copper_sulfur',   4751, 78.03e9, 178.44e6, 0.20, 11.54e6, 4270, 2620)
+ON DUPLICATE KEY UPDATE
+  `density` = VALUES(`density`),
+  `youngs_modulus` = VALUES(`youngs_modulus`),
+  `compressive_strength` = VALUES(`compressive_strength`),
+  `poisson_ratio` = VALUES(`poisson_ratio`),
+  `tensile_strength` = VALUES(`tensile_strength`),
+  `p_wave_speed` = VALUES(`p_wave_speed`),
+  `s_wave_speed` = VALUES(`s_wave_speed`);

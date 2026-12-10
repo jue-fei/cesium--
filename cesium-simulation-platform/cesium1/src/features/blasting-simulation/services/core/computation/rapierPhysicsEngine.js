@@ -482,7 +482,10 @@ export class RapierPhysicsEngine {
         }
         continue
       }
-      // 越界判定（与渲染 _outsideSection 同构）
+      // 越界判定（与渲染 _outsideSection 同构，按中心 + 容差）
+      // 注：不要改成"中心 + 半径"的球判定——贴墙堆积的块会每帧被判越界并
+      // 传送纠位，堆体摩擦耗散被打断，形成"挤压泵"把大量碎块沿轴向挤出新
+      // 掌子面（实测 3000 体时 22% 碎块被顶进岩体）。嵌墙深度改由冻结门控控制。
       let outside = false
       if (shape === 'circular') {
         if (Math.hypot(t, u - R) > R + tol) outside = true
@@ -495,6 +498,12 @@ export class RapierPhysicsEngine {
       }
       // 低于底板：低于底板中心即为穿底（含横向在宽度内的直下漏出）
       if (u < -tol) outside = true
+      // 轴向越过新掌子面（进尺末端 = faceOffset + faceDepth）：碎块已进入未爆破
+      // 岩体内部。封堵板是单面 trimesh，高速/被挤压的碎块仍可能蹭过去，表现为
+      // "碎石从岩体背面卡出来"。这里以进尺末端做硬边界，越界即拉回。
+      const faceEnd = (Number(tb.faceOffset) || 0) + (Number(tb.faceDepth) || 0)
+      const axialOut = faceEnd > 0 && s > faceEnd - 0.02
+      if (axialOut) outside = true
       if (!outside) continue
       // 求断面内最近合法点（保留轴向位置不变）：横向与竖向都按碎片半径
       // 收拢，使凸包真正落回断面内而非"中心贴边、网格外伸"。
@@ -510,10 +519,12 @@ export class RapierPhysicsEngine {
       const minU = Math.max(0.02, fragR)
       const maxU = Math.max(minU, ceilU - fragR)
       const cu = Math.max(minU, Math.min(maxU, u))
+      // 轴向同样按碎片半径收拢：中心贴到新掌子面时网格仍会外伸进岩体
+      const sClamp = faceEnd > 0 ? Math.min(s, Math.max(0, faceEnd - fragR)) : s
       const corrected = {
-        x: fc.x + rx * ct + fx * s,
-        y: fc.y + ry * ct + cu + fy * s,
-        z: fc.z + rz * ct + fz * s
+        x: fc.x + rx * ct + fx * sClamp,
+        y: fc.y + ry * ct + cu + fy * sClamp,
+        z: fc.z + rz * ct + cu + fz * sClamp
       }
       // 已静态化（Fixed）的停稳块被堆体挤压轻微越界：静默纠位——不唤醒、
       // 不给下落速度、保持静止。静态体不参与求解，纠位一次即终止"挤压-越界"
@@ -704,7 +715,17 @@ export class RapierPhysicsEngine {
         continue
       }
       const info = this._contactInfo(b)
-      const penLimit = 0.2 * (b.collisionRadius || b.physSize * 0.5)
+      // 冻结穿透门控：旧值 0.2×半径（r=1m 时允许 20cm 深穿透）会把"嵌进
+      // 岩壁/邻块"的状态直接固化，冻结后永久保持——近景下就是半颗碎石埋在
+      // 岩壁里。收紧到 min(0.06, 0.12r)，让求解器先把块推出来再冻结。
+      const fragREarly = b.collisionRadius || b.physSize * 0.5
+      const penLimit = Math.min(0.06, 0.12 * fragREarly)
+      // 新掌子面之后（未爆破岩体内部）不冻结：否则越界块被固化在岩体里，
+      // 纠位也拉不回来，渲染上就是"碎石卡在模型背面"。
+      if (info.faceEnd > 0 && info.s > info.faceEnd - penLimit) {
+        b.lowSpeedFrames = 0
+        continue
+      }
       if (!info.supported || info.maxPen > penLimit) {
         // 悬空无支撑或深度穿透：不冻结，清空计数，继续下落/被推出
         b.lowSpeedFrames = 0
@@ -753,12 +774,18 @@ export class RapierPhysicsEngine {
     const floorY = tb ? tb.floorY : 0
     // 底板下方（中心低于顶面）不算"有支撑"：旧版只看"底部贴近/低于底板"，
     // 把已经穿到底板下的碎片也判为贴地→就地冻结，形成巷道外的静止碎堆。
+    const sAxial = tb
+      ? (pos.x - tb.centerX) * (tb.forwardX || 0) +
+        (pos.y - tb.centerY) * (tb.forwardY || 0) +
+        (pos.z - tb.centerZ) * (tb.forwardZ || 0)
+      : 0
+    const faceEnd = tb ? (Number(tb.faceOffset) || 0) + (Number(tb.faceDepth) || 0) : 0
     if (pos.y - fragR <= floorY + 0.2 && pos.y >= floorY - 0.05) {
-      return { supported: true, maxPen: 0 }
+      return { supported: true, maxPen: 0, s: sAxial, faceEnd }
     }
 
     const collider = b.rigidBody.collider(0)
-    if (!collider || !this._world) return { supported: false, maxPen: 0 }
+    if (!collider || !this._world) return { supported: false, maxPen: 0, s: sAxial, faceEnd }
     const centerY = pos.y
     const pt = { x: 0, y: 0, z: 0 }
     let supported = false
@@ -783,7 +810,7 @@ export class RapierPhysicsEngine {
     } catch (_) {
       // 接触查询失败时保守视为无支撑（不冻结），避免卡石
     }
-    return { supported, maxPen }
+    return { supported, maxPen, s: sAxial, faceEnd }
   }
 
   /** 能量统计采样 */
